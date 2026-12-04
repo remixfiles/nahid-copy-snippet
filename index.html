@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Enam Clip X</title>
+<title>Nahid Clip X</title>
 
 <style>
 :root{
@@ -545,7 +545,7 @@ button:disabled{
   <!-- STICKY TOP HEADER -->
   <header class="header">
     <div class="header-top">
-      <h1>ENAM CLIP X</h1>
+      <h1>Nahid CLIP X</h1>
       <div class="header-actions">
         <button class="icon-pill-btn" id="refreshBtn" title="Sync with Google Sheet">↻ SYNC</button>
         <button class="icon-pill-btn primary" id="topAddCardBtn">+ CARD</button>
@@ -660,7 +660,7 @@ button:disabled{
     return Date.now() + Math.random().toString(36).slice(2, 7);
   }
 
-  /* PROMPT MODAL HELPER (FOR SECRET CODE & PAGE RENAME) */
+  /* PROMPT MODAL HELPER (FOR SECRET CODE & PAGE RNahidE) */
   function openPromptModal({ title, desc, placeholder = '', defaultValue = '', isSecret = false }){
     return new Promise((resolve) => {
       const modal = document.getElementById('promptModal');
@@ -828,17 +828,17 @@ button:disabled{
       const actionsDiv = document.createElement('div');
       actionsDiv.className = 'tab-actions';
 
-      const renameBtn = document.createElement('button');
-      renameBtn.className = 'tab-icon-btn';
-      renameBtn.title = 'Rename Page';
-      renameBtn.textContent = '✎';
+      const rNahideBtn = document.createElement('button');
+      rNahideBtn.className = 'tab-icon-btn';
+      rNahideBtn.title = 'RNahide Page';
+      rNahideBtn.textContent = '✎';
 
       const delPageBtn = document.createElement('button');
       delPageBtn.className = 'tab-icon-btn del';
       delPageBtn.title = 'Delete Page';
       delPageBtn.textContent = '×';
 
-      actionsDiv.appendChild(renameBtn);
+      actionsDiv.appendChild(rNahideBtn);
       actionsDiv.appendChild(delPageBtn);
 
       tab.appendChild(nameSpan);
@@ -852,12 +852,12 @@ button:disabled{
 
       nameSpan.addEventListener('dblclick', (e) => {
         e.stopPropagation();
-        handleRenamePage(page);
+        handleRNahidePage(page);
       });
 
-      renameBtn.addEventListener('click', (e) => {
+      rNahideBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        handleRenamePage(page);
+        handleRNahidePage(page);
       });
 
       delPageBtn.addEventListener('click', (e) => {
@@ -908,7 +908,7 @@ button:disabled{
     }
   });
 
-  async function handleRenamePage(page){
+  async function handleRNahidePage(page){
     if(isSyncing) return;
 
     const updatedName = await openPromptModal({
@@ -919,9 +919,9 @@ button:disabled{
 
     if(!updatedName || updatedName === page.name) return;
 
-    showToast('Renaming...');
+    showToast('RNahiding...');
     const ok = await syncWithSheet({
-      action: 'rename_page',
+      action: 'rNahide_page',
       id: page.id,
       name: updatedName
     });
@@ -929,7 +929,7 @@ button:disabled{
     if(ok){
       page.name = updatedName;
       renderPages();
-      showToast('Renamed');
+      showToast('RNahided');
     }
   }
 
