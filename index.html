@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Enam Clip X</title>
+
+<style>
+:root{
+  --bg-dark: #020617;
+  --panel-bg: rgba(15, 23, 42, 0.85);
+  --card-bg: linear-gradient(145deg, #111827, #1e293b);
+  --accent: #38bdf8;
+  --primary-grad: linear-gradient(135deg, #38bdf8, #2563eb);
+  --copy-grad: linear-gradient(135deg, #06b6d4, #2563eb);
+  --danger-grad: linear-gradient(135deg, #ef4444, #b91c1c);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body{
+  width:100%;
+  height:100%;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: var(--bg-dark);
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+/* APP SHELL */
+.app{
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* STICKY HEADER & TABS */
+.header{
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(2, 6, 23, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: clamp(0.65rem, 2vw, 1rem) clamp(0.75rem, 3vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.header-top{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.header h1{
+  font-size: clamp(1.25rem, 3.5vw, 1.75rem);
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  background: linear-gradient(135deg, #38bdf8, #2563eb, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-actions{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon-pill-btn{
+  background: #1e293b;
+  color: #38bdf8;
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.75rem;
+  font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.icon-pill-btn:hover{
+  background: #334155;
+}
+
+.icon-pill-btn.primary{
+  background: var(--primary-grad);
+  color: white;
+  border: none;
+}
+
+/* PAGE TABS NAVIGATION */
+.page-nav{
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(15, 23, 42, 0.75);
+  padding: 0.35rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.nav-arrow, .add-page-btn{
+  width: clamp(34px, 6vw, 40px);
+  height: clamp(34px, 6vw, 40px);
+  flex-shrink: 0;
+  border-radius: 0.7rem;
+  border: none;
+  background: #1e293b;
+  color: #38bdf8;
+  font-size: 1rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.nav-arrow:hover, .add-page-btn:hover{
+  background: #334155;
+}
+
+.add-page-btn{
+  background: var(--primary-grad);
+  color: white;
+  font-size: 1.3rem;
+}
+
+.tabs-container{
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.tabs-container::-webkit-scrollbar{
+  display: none;
+}
+
+.page-tab{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.7rem;
+  background: #111827;
+  color: #94a3b8;
+  font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: 0.2s ease;
+  user-select: none;
+}
+
+.page-tab.active{
+  background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(37,99,235,0.28));
+  color: white;
+  border-color: #38bdf8;
+}
+
+.tab-actions{
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.tab-icon-btn{
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 0.4rem;
+  background: rgba(255,255,255,0.08);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tab-icon-btn:hover{
+  background: #38bdf8;
+  color: #020617;
+}
+
+.tab-icon-btn.del:hover{
+  background: #ef4444;
+  color: white;
+}
+
+/* MAIN WORKSPACE */
+.workspace{
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(0.85rem, 2.5vw, 1.5rem);
+  padding-bottom: 5.5rem; /* Space for mobile FAB */
+}
+
+.section-bar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+
+.section-bar h2{
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  color: #e2e8f0;
+  font-weight: 800;
+}
+
+.section-bar h2 span{
+  color: #38bdf8;
+}
+
+.card-count{
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+  color: #94a3b8;
+  background: #111827;
+  padding: 0.3rem 0.75rem;
+  border-radius: 2rem;
+  border: 1px solid var(--border-subtle);
+}
+
+/* RESPONSIVE CARDS GRID */
+.cards-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: clamp(0.75rem, 2vw, 1.15rem);
+}
+
+/* MOBILE 2-COLUMN COMPACT GRID OPTION ON MEDIUM PHONES */
+@media (min-width: 380px) and (max-width: 560px){
+  .cards-grid{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.7rem;
+  }
+}
+
+/* CARD DESIGN */
+.card{
+  min-height: clamp(165px, 24vw, 210px);
+  border-radius: clamp(1.1rem, 2.5vw, 1.6rem);
+  padding: clamp(0.85rem, 2vw, 1.2rem);
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover{
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.card-header{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.card-title{
+  font-size: clamp(0.98rem, 2.6vw, 1.25rem);
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.35;
+  word-break: break-word;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.card-tools{
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.card-tool-btn{
+  width: clamp(28px, 5vw, 32px);
+  height: clamp(28px, 5vw, 32px);
+  border: none;
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.card-tool-btn:hover{
+  background: #38bdf8;
+  color: #020617;
+}
+
+.card-tool-btn.del:hover{
+  background: #ef4444;
+  color: white;
+}
+
+.card-preview{
+  font-size: clamp(0.78rem, 2vw, 0.88rem);
+  color: #94a3b8;
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+/* BIG TOUCH-FRIENDLY COPY BUTTON */
+.copy-btn{
+  width: 100%;
+  height: clamp(46px, 8vw, 58px);
+  border: none;
+  border-radius: clamp(0.8rem, 2vw, 1.1rem);
+  background: var(--copy-grad);
+  color: white;
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.copy-btn:active{
+  transform: scale(0.97);
+}
+
+/* FLOATING ACTION BUTTON (MOBILE FRIENDLY) */
+.fab-btn{
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 90;
+  height: 56px;
+  padding: 0 1.35rem;
+  border: none;
+  border-radius: 2rem;
+  background: var(--primary-grad);
+  color: white;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.fab-btn:active{
+  transform: scale(0.96);
+}
+
+/* RESPONSIVE MODAL / BOTTOM SHEET */
+.modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-end; /* Bottom sheet on mobile */
+  justify-content: center;
+  z-index: 10000;
+}
+
+@media (min-width: 640px){
+  .modal-overlay{
+    align-items: center; /* Centered dialog on tablet/PC */
+    padding: 1rem;
+  }
+}
+
+.modal-overlay.show{
+  display: flex;
+}
+
+.modal-box{
+  width: 100%;
+  max-width: 480px;
+  background: #0f172a;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 1.5rem 1.5rem 0 0;
+  padding: 1.4rem;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+  animation: slideUp 0.22s ease;
+}
+
+@media (min-width: 640px){
+  .modal-box{
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+}
+
+@keyframes slideUp{
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-box h3{
+  font-size: clamp(1.1rem, 3vw, 1.3rem);
+  color: #f8fafc;
+  margin-bottom: 0.4rem;
+}
+
+.modal-box p{
+  font-size: clamp(0.88rem, 2.3vw, 0.96rem);
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+.modal-box input,
+.modal-box textarea{
+  width: 100%;
+  background: #111827;
+  color: white;
+  border: 2px solid #1e293b;
+  border-radius: 0.9rem;
+  padding: 0.85rem 1rem;
+  font-size: 16px; /* Prevents iOS auto-zoom on focus */
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+  outline: none;
+  font-family: inherit;
+}
+
+.modal-box input:focus,
+.modal-box textarea:focus{
+  border-color: #38bdf8;
+}
+
+.modal-box textarea{
+  min-height: 160px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.modal-box input.secret-input{
+  text-align: center;
+  font-size: 1.35rem;
+  letter-spacing: 5px;
+}
+
+.modal-actions{
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 0.3rem;
+}
+
+.modal-actions button{
+  flex: 1;
+  height: 50px;
+  border: none;
+  border-radius: 0.9rem;
+  font-weight: 800;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.btn-cancel{
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+.btn-confirm{
+  background: var(--primary-grad);
+  color: white;
+}
+
+.btn-danger{
+  background: var(--danger-grad);
+  color: white;
+}
+
+/* TOAST */
+.toast{
+  position: fixed;
+  top: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: #0f172a;
+  color: white;
+  padding: 0.75rem 1.35rem;
+  border-radius: 2rem;
+  font-size: 0.92rem;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s ease;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  z-index: 11000;
+}
+
+.toast.show{
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+button:disabled{
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- STICKY TOP HEADER -->
+  <header class="header">
+    <div class="header-top">
+      <h1>ENAM CLIP X</h1>
+      <div class="header-actions">
+        <button class="icon-pill-btn" id="refreshBtn" title="Sync with Google Sheet">↻ SYNC</button>
+        <button class="icon-pill-btn primary" id="topAddCardBtn">+ CARD</button>
+      </div>
+    </div>
+
+    <!-- PAGE TABS BAR -->
+    <div class="page-nav">
+      <button class="nav-arrow" id="prevPageBtn" title="Previous Page">&#9664;</button>
+      <div class="tabs-container" id="tabsContainer"></div>
+      <button class="nav-arrow" id="nextPageBtn" title="Next Page">&#9654;</button>
+      <button class="add-page-btn" id="addPageBtn" title="New Page">+</button>
+    </div>
+  </header>
+
+  <!-- MAIN CARDS AREA -->
+  <main class="workspace">
+    <div class="section-bar">
+      <h2>🗂️ <span id="activePageTitle">Loading...</span></h2>
+      <div class="card-count" id="cardCount">0 Cards</div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+  </main>
+
+</div>
+
+<!-- FLOATING ADD CARD BUTTON -->
+<button class="fab-btn" id="fabAddCardBtn">+ NEW CARD</button>
+
+<!-- CARD EDITOR MODAL (CREATE / EDIT) -->
+<div class="modal-overlay" id="cardEditorModal">
+  <div class="modal-box">
+    <h3 id="editorModalTitle">➕ নতুন কার্ড তৈরি করুন</h3>
+    <p id="editorModalDesc">কার্ডের শিরোনাম এবং কপি করার টেক্সট দিন:</p>
+    <input type="text" id="cardNameInput" placeholder="Card title (যেমন: Prompt 1)" />
+    <textarea id="cardTextInput" placeholder="Paste your text or code here..."></textarea>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="cancelCardModalBtn">CANCEL</button>
+      <button class="btn-confirm" id="saveCardModalBtn">SAVE CARD</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROMPT MODAL (SECRET CODE / PAGE NAME) -->
+<div class="modal-overlay" id="promptModal">
+  <div class="modal-box">
+    <h3 id="promptTitle">Title</h3>
+    <p id="promptDesc">Description</p>
+    <input type="text" id="promptInput" autocomplete="off" />
+    <div class="modal-actions">
+      <button class="btn-cancel" id="promptCancelBtn">CANCEL</button>
+      <button class="btn-confirm" id="promptConfirmBtn">CONFIRM</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied</div>
+
+<script>
+(() => {
+  // তোমার Google Apps Script Web App URL নিচে বসাও
+  const SCRIPT_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+  const SECRET_CODE = '1122';
+
+  let pages = [];
+  let cards = [];
+  let activePageId = null;
+  let editingCardId = null;
+  let isSyncing = false;
+
+  const tabsContainer = document.getElementById('tabsContainer');
+  const activePageTitle = document.getElementById('activePageTitle');
+  const cardCount = document.getElementById('cardCount');
+  const cardsGrid = document.getElementById('cardsGrid');
+
+  const refreshBtn = document.getElementById('refreshBtn');
+  const addPageBtn = document.getElementById('addPageBtn');
+  const prevPageBtn = document.getElementById('prevPageBtn');
+  const nextPageBtn = document.getElementById('nextPageBtn');
+  const topAddCardBtn = document.getElementById('topAddCardBtn');
+  const fabAddCardBtn = document.getElementById('fabAddCardBtn');
+
+  // Card Editor Modal Elements
+  const cardEditorModal = document.getElementById('cardEditorModal');
+  const editorModalTitle = document.getElementById('editorModalTitle');
+  const cardNameInput = document.getElementById('cardNameInput');
+  const cardTextInput = document.getElementById('cardTextInput');
+  const cancelCardModalBtn = document.getElementById('cancelCardModalBtn');
+  const saveCardModalBtn = document.getElementById('saveCardModalBtn');
+
+  /* TOAST */
+  function showToast(text){
+    const toast = document.getElementById('toast');
+    toast.textContent = text;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 1600);
+  }
+
+  function setBusy(state){
+    isSyncing = state;
+    refreshBtn.disabled = state;
+    addPageBtn.disabled = state;
+    topAddCardBtn.disabled = state;
+    fabAddCardBtn.disabled = state;
+    saveCardModalBtn.disabled = state;
+  }
+
+  function generateId(){
+    return Date.now() + Math.random().toString(36).slice(2, 7);
+  }
+
+  /* PROMPT MODAL HELPER (FOR SECRET CODE & PAGE RENAME) */
+  function openPromptModal({ title, desc, placeholder = '', defaultValue = '', isSecret = false }){
+    return new Promise((resolve) => {
+      const modal = document.getElementById('promptModal');
+      const pTitle = document.getElementById('promptTitle');
+      const pDesc = document.getElementById('promptDesc');
+      const pInput = document.getElementById('promptInput');
+      const cancelBtn = document.getElementById('promptCancelBtn');
+      const confirmBtn = document.getElementById('promptConfirmBtn');
+
+      pTitle.textContent = title;
+      pDesc.textContent = desc;
+      pInput.placeholder = placeholder;
+      pInput.value = defaultValue;
+      pInput.type = isSecret ? 'password' : 'text';
+      pInput.inputMode = isSecret ? 'numeric' : 'text';
+      pInput.className = isSecret ? 'secret-input' : '';
+      confirmBtn.className = isSecret ? 'btn-danger' : 'btn-confirm';
+      confirmBtn.textContent = isSecret ? 'DELETE' : 'SAVE';
+
+      modal.classList.add('show');
+      setTimeout(() => pInput.focus(), 60);
+
+      const cleanup = () => {
+        modal.classList.remove('show');
+        cancelBtn.removeEventListener('click', onCancel);
+        confirmBtn.removeEventListener('click', onConfirm);
+        pInput.removeEventListener('keydown', onKey);
+      };
+
+      const onCancel = () => {
+        cleanup();
+        resolve(null);
+      };
+
+      const onConfirm = () => {
+        const val = pInput.value.trim();
+        cleanup();
+        resolve(val);
+      };
+
+      const onKey = (e) => {
+        if(e.key === 'Enter') onConfirm();
+        if(e.key === 'Escape') onCancel();
+      };
+
+      cancelBtn.addEventListener('click', onCancel);
+      confirmBtn.addEventListener('click', onConfirm);
+      pInput.addEventListener('keydown', onKey);
+    });
+  }
+
+  async function verifySecretCode(itemLabel){
+    const inputCode = await openPromptModal({
+      title: '🔒 Secret Code Required',
+      desc: `"${itemLabel}" ডিলিট করতে সিক্রেট কোড দিন:`,
+      placeholder: '••••',
+      isSecret: true
+    });
+
+    if(inputCode === null) return false;
+    if(inputCode !== SECRET_CODE){
+      showToast('❌ ভুল সিক্রেট কোড!');
+      return false;
+    }
+    return true;
+  }
+
+  /* CARD EDITOR MODAL CONTROLS */
+  function openCardEditor(card = null){
+    if(isSyncing) return;
+    if(card){
+      editingCardId = card.id;
+      editorModalTitle.textContent = '✏️ কার্ড এডিট করুন';
+      cardNameInput.value = card.name;
+      cardTextInput.value = card.text;
+      saveCardModalBtn.textContent = 'UPDATE CARD';
+    } else {
+      editingCardId = null;
+      editorModalTitle.textContent = '➕ নতুন কার্ড তৈরি করুন';
+      cardNameInput.value = '';
+      cardTextInput.value = '';
+      saveCardModalBtn.textContent = 'SAVE CARD';
+    }
+    cardEditorModal.classList.add('show');
+    setTimeout(() => cardNameInput.focus(), 60);
+  }
+
+  function closeCardEditor(){
+    cardEditorModal.classList.remove('show');
+    editingCardId = null;
+  }
+
+  topAddCardBtn.addEventListener('click', () => openCardEditor());
+  fabAddCardBtn.addEventListener('click', () => openCardEditor());
+  cancelCardModalBtn.addEventListener('click', closeCardEditor);
+
+  /* GOOGLE SHEET API */
+  async function loadData(){
+    setBusy(true);
+    cardsGrid.innerHTML = `
+      <div style="color:#38bdf8; font-size:1rem; font-weight:700; padding:1rem; grid-column:1/-1;">
+        Loading from Google Sheet...
+      </div>
+    `;
+
+    try{
+      const res = await fetch(SCRIPT_URL);
+      const data = await res.json();
+      if(data.status === 'success'){
+        pages = data.pages || [];
+        cards = data.cards || [];
+
+        if(pages.length === 0){
+          const defaultPage = { id: generateId(), name: 'স্নিপেট শিট ১' };
+          pages.push(defaultPage);
+          await syncWithSheet({ action: 'create_page', ...defaultPage });
+        }
+
+        if(!activePageId || !pages.some(p => p.id === activePageId)){
+          activePageId = pages[0].id;
+        }
+      } else {
+        showToast('Failed to load');
+      }
+    }catch(err){
+      console.error(err);
+      showToast('Connection error');
+    }finally{
+      setBusy(false);
+      renderPages();
+      renderCards();
+    }
+  }
+
+  async function syncWithSheet(payload){
+    setBusy(true);
+    try{
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+      return result.status === 'success';
+    }catch(err){
+      console.error(err);
+      showToast('Sync failed');
+      return false;
+    }finally{
+      setBusy(false);
+    }
+  }
+
+  /* RENDER PAGES / TABS */
+  function renderPages(){
+    tabsContainer.innerHTML = '';
+
+    pages.forEach(page => {
+      const tab = document.createElement('div');
+      tab.className = `page-tab ${page.id === activePageId ? 'active' : ''}`;
+
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = page.name;
+
+      const actionsDiv = document.createElement('div');
+      actionsDiv.className = 'tab-actions';
+
+      const renameBtn = document.createElement('button');
+      renameBtn.className = 'tab-icon-btn';
+      renameBtn.title = 'Rename Page';
+      renameBtn.textContent = '✎';
+
+      const delPageBtn = document.createElement('button');
+      delPageBtn.className = 'tab-icon-btn del';
+      delPageBtn.title = 'Delete Page';
+      delPageBtn.textContent = '×';
+
+      actionsDiv.appendChild(renameBtn);
+      actionsDiv.appendChild(delPageBtn);
+
+      tab.appendChild(nameSpan);
+      tab.appendChild(actionsDiv);
+
+      tab.addEventListener('click', () => {
+        if(activePageId !== page.id){
+          switchPage(page.id);
+        }
+      });
+
+      nameSpan.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        handleRenamePage(page);
+      });
+
+      renameBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleRenamePage(page);
+      });
+
+      delPageBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleDeletePage(page);
+      });
+
+      tabsContainer.appendChild(tab);
+
+      if(page.id === activePageId){
+        activePageTitle.textContent = page.name;
+        tab.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      }
+    });
+  }
+
+  function switchPage(pageId){
+    activePageId = pageId;
+    renderPages();
+    renderCards();
+  }
+
+  /* PAGE ACTIONS */
+  addPageBtn.addEventListener('click', async () => {
+    if(isSyncing) return;
+
+    const defaultName = `স্নিপেট শিট ${pages.length + 1}`;
+    const newName = await openPromptModal({
+      title: '📄 নতুন পাতা তৈরি করুন',
+      desc: 'নতুন পাতার নাম লিখুন:',
+      defaultValue: defaultName
+    });
+
+    if(!newName) return;
+
+    showToast('Creating page...');
+    const newPage = { id: generateId(), name: newName };
+
+    const ok = await syncWithSheet({
+      action: 'create_page',
+      ...newPage
+    });
+
+    if(ok){
+      pages.push(newPage);
+      switchPage(newPage.id);
+      showToast('Page created');
+    }
+  });
+
+  async function handleRenamePage(page){
+    if(isSyncing) return;
+
+    const updatedName = await openPromptModal({
+      title: '✏️ পাতার নাম পরিবর্তন',
+      desc: 'নতুন নাম লিখুন:',
+      defaultValue: page.name
+    });
+
+    if(!updatedName || updatedName === page.name) return;
+
+    showToast('Renaming...');
+    const ok = await syncWithSheet({
+      action: 'rename_page',
+      id: page.id,
+      name: updatedName
+    });
+
+    if(ok){
+      page.name = updatedName;
+      renderPages();
+      showToast('Renamed');
+    }
+  }
+
+  async function handleDeletePage(page){
+    if(isSyncing) return;
+
+    if(pages.length <= 1){
+      showToast('সর্বনিম্ন ১টি পাতা থাকতে হবে');
+      return;
+    }
+
+    const verified = await verifySecretCode(page.name);
+    if(!verified) return;
+
+    showToast('Deleting page...');
+    const ok = await syncWithSheet({
+      action: 'delete_page',
+      id: page.id
+    });
+
+    if(ok){
+      pages = pages.filter(p => p.id !== page.id);
+      cards = cards.filter(c => c.pageId !== page.id);
+
+      if(activePageId === page.id){
+        switchPage(pages[0].id);
+      } else {
+        renderPages();
+      }
+      showToast('Page deleted');
+    }
+  }
+
+  prevPageBtn.addEventListener('click', () => {
+    if(pages.length <= 1) return;
+    const idx = pages.findIndex(p => p.id === activePageId);
+    const prevIdx = (idx - 1 + pages.length) % pages.length;
+    switchPage(pages[prevIdx].id);
+  });
+
+  nextPageBtn.addEventListener('click', () => {
+    if(pages.length <= 1) return;
+    const idx = pages.findIndex(p => p.id === activePageId);
+    const nextIdx = (idx + 1) % pages.length;
+    switchPage(pages[nextIdx].id);
+  });
+
+  /* RENDER CARDS */
+  function renderCards(){
+    cardsGrid.innerHTML = '';
+    const pageCards = cards.filter(c => c.pageId === activePageId);
+    cardCount.textContent = `${pageCards.length} ${pageCards.length === 1 ? 'Card' : 'Cards'}`;
+
+    if(pageCards.length === 0){
+      cardsGrid.innerHTML = `
+        <div style="color:#64748b; font-size:1rem; font-weight:700; padding:1.5rem 0.5rem; grid-column:1/-1;">
+          এই পাতায় কোনো কার্ড নেই। নিচের "+ NEW CARD" বাটনে ক্লিক করে নতুন কার্ড যোগ করুন।
+        </div>
+      `;
+      return;
+    }
+
+    pageCards.forEach(card => {
+      const div = document.createElement('div');
+      div.className = 'card';
+
+      const headerDiv = document.createElement('div');
+      headerDiv.className = 'card-header';
+
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'card-title';
+      titleDiv.textContent = card.name;
+
+      const toolsDiv = document.createElement('div');
+      toolsDiv.className = 'card-tools';
+
+      const editCardBtn = document.createElement('button');
+      editCardBtn.className = 'card-tool-btn';
+      editCardBtn.title = 'Edit Card';
+      editCardBtn.textContent = '✎';
+
+      const delCardBtn = document.createElement('button');
+      delCardBtn.className = 'card-tool-btn del';
+      delCardBtn.title = 'Delete Card';
+      delCardBtn.textContent = '🗑';
+
+      toolsDiv.appendChild(editCardBtn);
+      toolsDiv.appendChild(delCardBtn);
+
+      headerDiv.appendChild(titleDiv);
+      headerDiv.appendChild(toolsDiv);
+
+      const previewDiv = document.createElement('div');
+      previewDiv.className = 'card-preview';
+      previewDiv.textContent = card.text;
+
+      const copyBtn = document.createElement('button');
+      copyBtn.className = 'copy-btn';
+      copyBtn.textContent = 'COPY';
+
+      div.appendChild(headerDiv);
+      div.appendChild(previewDiv);
+      div.appendChild(copyBtn);
+
+      // Direct Edit
+      editCardBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openCardEditor(card);
+      });
+
+      // Direct Delete with 1122 Secret Code
+      delCardBtn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        if(isSyncing) return;
+
+        const verified = await verifySecretCode(card.name);
+        if(!verified) return;
+
+        showToast('Deleting...');
+        const ok = await syncWithSheet({
+          action: 'delete_card',
+          id: card.id
+        });
+
+        if(ok){
+          cards = cards.filter(c => c.id !== card.id);
+          renderCards();
+          showToast('Deleted');
+        }
+      });
+
+      // Copy Text
+      copyBtn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        try{
+          await navigator.clipboard.writeText(card.text);
+          showToast('✓ Copied');
+        }catch{
+          showToast('Copy failed');
+        }
+      });
+
+      cardsGrid.appendChild(div);
+    });
+  }
+
+  /* SAVE OR UPDATE CARD FROM MODAL */
+  saveCardModalBtn.addEventListener('click', async () => {
+    if(isSyncing) return;
+
+    const name = cardNameInput.value.trim();
+    const text = cardTextInput.value.trim();
+
+    if(!name || !text){
+      showToast('সবগুলো ঘর পূরণ করুন');
+      return;
+    }
+
+    if(editingCardId){
+      const targetId = editingCardId;
+      closeCardEditor();
+      showToast('Updating...');
+
+      const ok = await syncWithSheet({
+        action: 'update_card',
+        id: targetId,
+        name,
+        text
+      });
+
+      if(ok){
+        const index = cards.findIndex(c => c.id === targetId);
+        if(index !== -1){
+          cards[index] = { ...cards[index], name, text };
+        }
+        renderCards();
+        showToast('Updated');
+      }
+    } else {
+      closeCardEditor();
+      showToast('Saving...');
+
+      const newCard = {
+        id: generateId(),
+        pageId: activePageId,
+        name,
+        text
+      };
+
+      const ok = await syncWithSheet({
+        action: 'create_card',
+        ...newCard
+      });
+
+      if(ok){
+        cards.push(newCard);
+        renderCards();
+        showToast('Saved');
+      }
+    }
+  });
+
+  /* MANUAL SYNC */
+  refreshBtn.addEventListener('click', () => {
+    if(!isSyncing) loadData();
+  });
+
+  /* INIT */
+  loadData();
+})();
+</script>
+
+</body>
+</html>
