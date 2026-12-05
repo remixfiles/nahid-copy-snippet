@@ -1,36 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Nahid Clip X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg-dark: #020617;
-  --panel-bg: rgba(15, 23, 42, 0.85);
-  --card-bg: linear-gradient(145deg, #111827, #1e293b);
+  /* LIGHT THEME (DEFAULT) */
+  --bg-page: #f4f6f9;
+  --bg-header: rgba(255, 255, 255, 0.94);
+  --bg-surface: #ffffff;
+  --bg-subtle: #eef2f6;
+  --bg-input: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-faint: #64748b;
+  --border-color: #dbe2ea;
+  --border-strong: #cbd5e1;
+  --accent: #0284c7;
+  --accent-hover: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.1);
+  --copy-bg: #0f172a;
+  --copy-hover: #1e293b;
+  --copy-text: #ffffff;
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.1);
+  --success: #059669;
+  --warning: #d97706;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.16);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+}
+
+[data-theme="dark"]{
+  --bg-page: #090d16;
+  --bg-header: rgba(15, 23, 42, 0.94);
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --bg-input: #0b1120;
+  --text-main: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --text-faint: #94a3b8;
+  --border-color: #1f2937;
+  --border-strong: #334155;
   --accent: #38bdf8;
-  --primary-grad: linear-gradient(135deg, #38bdf8, #2563eb);
-  --copy-grad: linear-gradient(135deg, #06b6d4, #2563eb);
-  --danger-grad: linear-gradient(135deg, #ef4444, #b91c1c);
-  --border-subtle: rgba(255, 255, 255, 0.07);
+  --accent-hover: #0ea5e9;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --copy-bg: #0284c7;
+  --copy-hover: #0369a1;
+  --copy-text: #ffffff;
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --success: #34d399;
+  --warning: #fbbf24;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.6);
 }
 
 *{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
 
 html, body{
-  width:100%;
-  height:100%;
-  font-family: Inter, system-ui, -apple-system, sans-serif;
-  background: var(--bg-dark);
-  color: #f8fafc;
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Noto Serif Bengali', system-ui, -apple-system, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
   overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button, input, textarea{
+  font-family: 'Noto Serif Bengali', system-ui, -apple-system, sans-serif;
 }
 
 /* APP SHELL */
@@ -40,18 +93,27 @@ html, body{
   flex-direction: column;
 }
 
-/* STICKY HEADER & TABS */
+/* STICKY HEADER */
 .header{
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(2, 6, 23, 0.92);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-subtle);
-  padding: clamp(0.65rem, 2vw, 1rem) clamp(0.75rem, 3vw, 1.5rem);
+  background: var(--bg-header);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.65rem clamp(0.75rem, 3vw, 1.5rem);
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.6rem;
+}
+
+.header-inner{
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
 }
 
 .header-top{
@@ -61,89 +123,154 @@ html, body{
   gap: 0.75rem;
 }
 
+.brand-wrap{
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
 .header h1{
-  font-size: clamp(1.25rem, 3.5vw, 1.75rem);
+  font-size: clamp(1.15rem, 3vw, 1.65rem);
   font-weight: 900;
-  letter-spacing: 1.5px;
-  background: linear-gradient(135deg, #38bdf8, #2563eb, #a855f7);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-main);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* SYNC STATUS BADGE */
+.sync-badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.sync-dot{
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.sync-badge.pending .sync-dot{
+  background: var(--warning);
+}
+
+.sync-badge.offline .sync-dot{
+  background: var(--danger);
+}
+
+.sync-badge.syncing .sync-dot{
+  background: var(--accent);
+  animation: pulseDot 0.9s infinite alternate;
+}
+
+@keyframes pulseDot{
+  from { opacity: 0.35; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1.15); }
 }
 
 .header-actions{
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
-.icon-pill-btn{
-  background: #1e293b;
-  color: #38bdf8;
-  border: 1px solid var(--border-subtle);
-  padding: 0.5rem 0.85rem;
-  border-radius: 0.75rem;
-  font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+.tool-btn{
+  height: 36px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.85rem;
   font-weight: 700;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: 0.15s ease;
 }
 
-.icon-pill-btn:hover{
-  background: #334155;
+.tool-btn:hover{
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
 }
 
-.icon-pill-btn.primary{
-  background: var(--primary-grad);
-  color: white;
-  border: none;
+.tool-btn.icon-only{
+  width: 36px;
+  padding: 0;
+  font-size: 1rem;
 }
 
-/* PAGE TABS NAVIGATION */
+.tool-btn.primary{
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.tool-btn.primary:hover{
+  background: var(--accent-hover);
+}
+
+/* PAGE TABS BAR */
 .page-nav{
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  background: rgba(15, 23, 42, 0.75);
-  padding: 0.35rem;
-  border-radius: 0.95rem;
-  border: 1px solid var(--border-subtle);
+  gap: 0.35rem;
+  background: var(--bg-subtle);
+  padding: 0.3rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
 }
 
 .nav-arrow, .add-page-btn{
-  width: clamp(34px, 6vw, 40px);
-  height: clamp(34px, 6vw, 40px);
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
-  border-radius: 0.7rem;
-  border: none;
-  background: #1e293b;
-  color: #38bdf8;
-  font-size: 1rem;
-  font-weight: 900;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: 0.15s ease;
 }
 
-.nav-arrow:hover, .add-page-btn:hover{
-  background: #334155;
+.nav-arrow:hover{
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .add-page-btn{
-  background: var(--primary-grad);
-  color: white;
-  font-size: 1.3rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.add-page-btn:hover{
+  background: var(--accent-hover);
 }
 
 .tabs-container{
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
   overflow-x: auto;
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -156,40 +283,46 @@ html, body{
 .page-tab{
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.8rem;
-  border-radius: 0.7rem;
-  background: #111827;
-  color: #94a3b8;
-  font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+  gap: 0.45rem;
+  padding: 0.38rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: clamp(0.84rem, 2.2vw, 0.96rem);
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  border: 1px solid rgba(255,255,255,0.04);
-  transition: 0.2s ease;
+  border: 1px solid transparent;
+  transition: 0.15s ease;
   user-select: none;
 }
 
+.page-tab:hover{
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
 .page-tab.active{
-  background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(37,99,235,0.28));
-  color: white;
-  border-color: #38bdf8;
+  background: var(--bg-surface);
+  color: var(--accent);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
 }
 
 .tab-actions{
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.2rem;
 }
 
 .tab-icon-btn{
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border: none;
-  border-radius: 0.4rem;
-  background: rgba(255,255,255,0.08);
-  color: #cbd5e1;
-  font-size: 0.75rem;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.72rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -197,13 +330,13 @@ html, body{
 }
 
 .tab-icon-btn:hover{
-  background: #38bdf8;
-  color: #020617;
+  background: var(--accent);
+  color: #ffffff;
 }
 
 .tab-icon-btn.del:hover{
-  background: #ef4444;
-  color: white;
+  background: var(--danger);
+  color: #ffffff;
 }
 
 /* MAIN WORKSPACE */
@@ -212,70 +345,134 @@ html, body{
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: clamp(0.85rem, 2.5vw, 1.5rem);
-  padding-bottom: 5.5rem; /* Space for mobile FAB */
+  padding: clamp(0.85rem, 2.5vw, 1.4rem);
+  padding-bottom: 5.5rem;
 }
 
-.section-bar{
+/* TOOLBAR: PAGE TITLE + SEARCH + COUNT */
+.controls-bar{
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1rem;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
 }
 
-.section-bar h2{
-  font-size: clamp(1rem, 3vw, 1.25rem);
-  color: #e2e8f0;
+.title-group{
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.title-group h2{
+  font-size: clamp(1.05rem, 2.8vw, 1.35rem);
   font-weight: 800;
-}
-
-.section-bar h2 span{
-  color: #38bdf8;
+  color: var(--text-main);
 }
 
 .card-count{
-  font-size: clamp(0.8rem, 2vw, 0.9rem);
-  color: #94a3b8;
-  background: #111827;
-  padding: 0.3rem 0.75rem;
-  border-radius: 2rem;
-  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+/* SEARCH BOX */
+.search-wrap{
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+  max-width: 400px;
+}
+
+.search-icon{
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-faint);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.search-input{
+  width: 100%;
+  height: 40px;
+  padding: 0 2.1rem 0 2.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 600;
+  outline: none;
+  transition: 0.15s ease;
+}
+
+.search-input:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.clear-search-btn{
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.clear-search-btn.visible{
+  display: flex;
 }
 
 /* RESPONSIVE CARDS GRID */
 .cards-grid{
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: clamp(0.75rem, 2vw, 1.15rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: clamp(0.75rem, 2vw, 1.1rem);
 }
 
-/* MOBILE 2-COLUMN COMPACT GRID OPTION ON MEDIUM PHONES */
-@media (min-width: 380px) and (max-width: 560px){
+@media (min-width: 390px) and (max-width: 580px){
   .cards-grid{
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.7rem;
+    gap: 0.65rem;
   }
 }
 
-/* CARD DESIGN */
+/* SHARP, CLEAN CARD DESIGN */
 .card{
-  min-height: clamp(165px, 24vw, 210px);
-  border-radius: clamp(1.1rem, 2.5vw, 1.6rem);
-  padding: clamp(0.85rem, 2vw, 1.2rem);
-  background: var(--card-bg);
-  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: clamp(0.8rem, 2vw, 1.1rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.85rem;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  gap: 0.75rem;
+  min-height: 168px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .card:hover{
-  transform: translateY(-3px);
-  border-color: rgba(56, 189, 248, 0.35);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
 }
 
 .card-header{
@@ -286,32 +483,37 @@ html, body{
 }
 
 .card-title{
-  font-size: clamp(0.98rem, 2.6vw, 1.25rem);
+  font-size: clamp(0.98rem, 2.4vw, 1.18rem);
   font-weight: 800;
-  color: #f8fafc;
+  color: var(--text-main);
   line-height: 1.35;
   word-break: break-word;
   overflow: hidden;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  cursor: pointer;
+}
+
+.card-title:hover{
+  color: var(--accent);
 }
 
 .card-tools{
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
   flex-shrink: 0;
 }
 
 .card-tool-btn{
-  width: clamp(28px, 5vw, 32px);
-  height: clamp(28px, 5vw, 32px);
-  border: none;
-  border-radius: 0.55rem;
-  background: rgba(255, 255, 255, 0.06);
-  color: #cbd5e1;
-  font-size: 0.85rem;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.82rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -320,86 +522,127 @@ html, body{
 }
 
 .card-tool-btn:hover{
-  background: #38bdf8;
-  color: #020617;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .card-tool-btn.del:hover{
-  background: #ef4444;
-  color: white;
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
 }
 
 .card-preview{
-  font-size: clamp(0.78rem, 2vw, 0.88rem);
-  color: #94a3b8;
-  line-height: 1.4;
+  font-size: clamp(0.82rem, 2vw, 0.92rem);
+  color: var(--text-muted);
+  line-height: 1.5;
   overflow: hidden;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   word-break: break-word;
+  background: var(--bg-input);
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  flex: 1;
 }
 
-/* BIG TOUCH-FRIENDLY COPY BUTTON */
 .copy-btn{
   width: 100%;
-  height: clamp(46px, 8vw, 58px);
+  height: 44px;
   border: none;
-  border-radius: clamp(0.8rem, 2vw, 1.1rem);
-  background: var(--copy-grad);
-  color: white;
-  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
-  font-weight: 900;
-  letter-spacing: 0.8px;
+  border-radius: var(--radius-sm);
+  background: var(--copy-bg);
+  color: var(--copy-text);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.copy-btn:hover{
+  background: var(--copy-hover);
 }
 
 .copy-btn:active{
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
-/* FLOATING ACTION BUTTON (MOBILE FRIENDLY) */
+.copy-btn.copied{
+  background: var(--success) !important;
+  color: #ffffff;
+}
+
+/* PC LARGE SCREEN SCALING */
+@media (min-width: 1024px){
+  .page-tab{
+    font-size: 1.05rem;
+    padding: 0.48rem 0.95rem;
+  }
+  .cards-grid{
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  .card{
+    min-height: 215px;
+    padding: 1.25rem;
+  }
+  .card-title{
+    font-size: 1.32rem;
+  }
+  .card-preview{
+    font-size: 1rem;
+  }
+  .copy-btn{
+    height: 50px;
+    font-size: 1.08rem;
+  }
+}
+
+/* FLOATING ACTION BUTTON */
 .fab-btn{
   position: fixed;
   right: 1.2rem;
   bottom: 1.2rem;
   z-index: 90;
-  height: 56px;
-  padding: 0 1.35rem;
+  height: 48px;
+  padding: 0 1.2rem;
   border: none;
-  border-radius: 2rem;
-  background: var(--primary-grad);
-  color: white;
-  font-size: 1rem;
-  font-weight: 900;
-  letter-spacing: 0.5px;
-  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.45);
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-lg);
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   cursor: pointer;
 }
 
-.fab-btn:active{
-  transform: scale(0.96);
+.fab-btn:hover{
+  background: var(--accent-hover);
 }
 
-/* RESPONSIVE MODAL / BOTTOM SHEET */
+/* MODALS */
 .modal-overlay{
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.82);
-  backdrop-filter: blur(8px);
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
   display: none;
-  align-items: flex-end; /* Bottom sheet on mobile */
+  align-items: flex-end;
   justify-content: center;
   z-index: 10000;
 }
 
 @media (min-width: 640px){
   .modal-overlay{
-    align-items: center; /* Centered dialog on tablet/PC */
+    align-items: center;
     padding: 1rem;
   }
 }
@@ -410,63 +653,63 @@ html, body{
 
 .modal-box{
   width: 100%;
-  max-width: 480px;
-  background: #0f172a;
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  border-radius: 1.5rem 1.5rem 0 0;
-  padding: 1.4rem;
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
-  animation: slideUp 0.22s ease;
+  max-width: 540px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 1.35rem;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.18s ease;
 }
 
 @media (min-width: 640px){
   .modal-box{
-    border-radius: 1.5rem;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    border-radius: var(--radius-lg);
   }
 }
 
 @keyframes slideUp{
-  from { transform: translateY(30px); opacity: 0; }
+  from { transform: translateY(20px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
 
 .modal-box h3{
-  font-size: clamp(1.1rem, 3vw, 1.3rem);
-  color: #f8fafc;
-  margin-bottom: 0.4rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.35rem;
 }
 
 .modal-box p{
-  font-size: clamp(0.88rem, 2.3vw, 0.96rem);
-  color: #94a3b8;
-  margin-bottom: 1rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 0.95rem;
 }
 
 .modal-box input,
 .modal-box textarea{
   width: 100%;
-  background: #111827;
-  color: white;
-  border: 2px solid #1e293b;
-  border-radius: 0.9rem;
-  padding: 0.85rem 1rem;
-  font-size: 16px; /* Prevents iOS auto-zoom on focus */
+  background: var(--bg-input);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 0.95rem;
+  font-size: 16px;
   font-weight: 600;
   margin-bottom: 0.85rem;
   outline: none;
-  font-family: inherit;
 }
 
 .modal-box input:focus,
 .modal-box textarea:focus{
-  border-color: #38bdf8;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .modal-box textarea{
-  min-height: 160px;
+  min-height: 180px;
   resize: vertical;
-  line-height: 1.45;
+  line-height: 1.55;
 }
 
 .modal-box input.secret-input{
@@ -475,65 +718,92 @@ html, body{
   letter-spacing: 5px;
 }
 
+.preview-full-text{
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  max-height: 50vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
 .modal-actions{
   display: flex;
-  gap: 0.7rem;
-  margin-top: 0.3rem;
+  gap: 0.65rem;
 }
 
 .modal-actions button{
   flex: 1;
-  height: 50px;
-  border: none;
-  border-radius: 0.9rem;
+  height: 44px;
+  border-radius: var(--radius-md);
   font-weight: 800;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   cursor: pointer;
+  border: 1px solid transparent;
 }
 
 .btn-cancel{
-  background: #1e293b;
-  color: #cbd5e1;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border-color: var(--border-color) !important;
 }
 
 .btn-confirm{
-  background: var(--primary-grad);
-  color: white;
+  background: var(--accent);
+  color: #ffffff;
 }
 
 .btn-danger{
-  background: var(--danger-grad);
-  color: white;
+  background: var(--danger);
+  color: #ffffff;
+}
+
+/* EMPTY STATE */
+.empty-state{
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  font-weight: 600;
 }
 
 /* TOAST */
 .toast{
   position: fixed;
-  top: 1.2rem;
+  bottom: 1.3rem;
   left: 50%;
-  transform: translateX(-50%) translateY(-20px);
+  transform: translateX(-50%) translateY(20px);
   background: #0f172a;
-  color: white;
-  padding: 0.75rem 1.35rem;
-  border-radius: 2rem;
-  font-size: 0.92rem;
-  font-weight: 800;
+  color: #ffffff;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 700;
   opacity: 0;
   pointer-events: none;
-  transition: 0.25s ease;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  transition: 0.2s ease;
+  box-shadow: var(--shadow-lg);
   z-index: 11000;
+}
+
+[data-theme="dark"] .toast{
+  background: #f8fafc;
+  color: #0f172a;
 }
 
 .toast.show{
   opacity: 1;
   transform: translateX(-50%) translateY(0);
-}
-
-button:disabled{
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 </style>
 </head>
@@ -542,30 +812,48 @@ button:disabled{
 
 <div class="app">
 
-  <!-- STICKY TOP HEADER -->
+  <!-- STICKY HEADER -->
   <header class="header">
-    <div class="header-top">
-      <h1>NAHID CLIP X</h1>
-      <div class="header-actions">
-        <button class="icon-pill-btn" id="refreshBtn" title="Sync with Google Sheet">↻ SYNC</button>
-        <button class="icon-pill-btn primary" id="topAddCardBtn">+ CARD</button>
-      </div>
-    </div>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-wrap">
+          <h1>NAHID CLIP X</h1>
+          <div class="sync-badge" id="syncBadge" title="সিংক স্ট্যাটাস">
+            <span class="sync-dot"></span>
+            <span id="syncStatusText">Synced</span>
+          </div>
+        </div>
 
-    <!-- PAGE TABS BAR -->
-    <div class="page-nav">
-      <button class="nav-arrow" id="prevPageBtn" title="Previous Page">&#9664;</button>
-      <div class="tabs-container" id="tabsContainer"></div>
-      <button class="nav-arrow" id="nextPageBtn" title="Next Page">&#9654;</button>
-      <button class="add-page-btn" id="addPageBtn" title="New Page">+</button>
+        <div class="header-actions">
+          <button class="tool-btn icon-only" id="themeToggleBtn" title="লাইট / ডার্ক মোড">🌙</button>
+          <button class="tool-btn" id="refreshBtn" title="Google Sheet থেকে রিফ্রেশ করুন">↻ সিংক</button>
+          <button class="tool-btn primary" id="topAddCardBtn">+ নতুন কার্ড</button>
+        </div>
+      </div>
+
+      <!-- PAGE TABS -->
+      <div class="page-nav">
+        <button class="nav-arrow" id="prevPageBtn" title="আগের পাতা">&#9664;</button>
+        <div class="tabs-container" id="tabsContainer"></div>
+        <button class="nav-arrow" id="nextPageBtn" title="পরের পাতা">&#9654;</button>
+        <button class="add-page-btn" id="addPageBtn" title="নতুন পাতা তৈরি">+</button>
+      </div>
     </div>
   </header>
 
-  <!-- MAIN CARDS AREA -->
+  <!-- WORKSPACE -->
   <main class="workspace">
-    <div class="section-bar">
-      <h2>🗂️ <span id="activePageTitle">Loading...</span></h2>
-      <div class="card-count" id="cardCount">0 Cards</div>
+    <div class="controls-bar">
+      <div class="title-group">
+        <h2 id="activePageTitle">লোড হচ্ছে...</h2>
+        <span class="card-count" id="cardCount">০টি কার্ড</span>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="কার্ড খুঁজুন (শিরোনাম বা লেখা)..." autocomplete="off" />
+        <button class="clear-search-btn" id="clearSearchBtn" title="সার্চ মুছুন">×</button>
+      </div>
     </div>
 
     <div class="cards-grid" id="cardsGrid"></div>
@@ -573,55 +861,85 @@ button:disabled{
 
 </div>
 
-<!-- FLOATING ADD CARD BUTTON -->
-<button class="fab-btn" id="fabAddCardBtn">+ NEW CARD</button>
+<!-- FLOATING ADD BUTTON -->
+<button class="fab-btn" id="fabAddCardBtn">+ নতুন কার্ড</button>
 
-<!-- CARD EDITOR MODAL (CREATE / EDIT) -->
+<!-- CARD CREATE / EDIT MODAL -->
 <div class="modal-overlay" id="cardEditorModal">
   <div class="modal-box">
-    <h3 id="editorModalTitle">➕ নতুন কার্ড তৈরি করুন</h3>
-    <p id="editorModalDesc">কার্ডের শিরোনাম এবং কপি করার টেক্সট দিন:</p>
-    <input type="text" id="cardNameInput" placeholder="Card title (যেমন: Prompt 1)" />
-    <textarea id="cardTextInput" placeholder="Paste your text or code here..."></textarea>
+    <h3 id="editorModalTitle">নতুন কার্ড তৈরি করুন</h3>
+    <p id="editorModalDesc">কার্ডের শিরোনাম এবং কপি করার টেক্সট লিখুন:</p>
+    <input type="text" id="cardNameInput" placeholder="কার্ডের শিরোনাম (যেমন: প্রম্পট ১)" />
+    <textarea id="cardTextInput" placeholder="আপনার টেক্সট বা কোড এখানে পেস্ট করুন..."></textarea>
     <div class="modal-actions">
-      <button class="btn-cancel" id="cancelCardModalBtn">CANCEL</button>
-      <button class="btn-confirm" id="saveCardModalBtn">SAVE CARD</button>
+      <button class="btn-cancel" id="cancelCardModalBtn">বাতিল</button>
+      <button class="btn-confirm" id="saveCardModalBtn">সেভ করুন</button>
     </div>
   </div>
 </div>
 
-<!-- PROMPT MODAL (SECRET CODE / PAGE NAME) -->
+<!-- FULL PREVIEW MODAL -->
+<div class="modal-overlay" id="previewModal">
+  <div class="modal-box">
+    <h3 id="previewTitle">কার্ড প্রিভিউ</h3>
+    <p>সম্পূর্ণ লেখা নিচে দেখানো হলো:</p>
+    <div class="preview-full-text" id="previewBody"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="closePreviewBtn">বন্ধ করুন</button>
+      <button class="btn-confirm" id="previewCopyBtn">কপি করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROMPT MODAL (SECRET CODE / RENAME / NEW PAGE) -->
 <div class="modal-overlay" id="promptModal">
   <div class="modal-box">
-    <h3 id="promptTitle">Title</h3>
-    <p id="promptDesc">Description</p>
+    <h3 id="promptTitle">শিরোনাম</h3>
+    <p id="promptDesc">বিবরণ</p>
     <input type="text" id="promptInput" autocomplete="off" />
     <div class="modal-actions">
-      <button class="btn-cancel" id="promptCancelBtn">CANCEL</button>
-      <button class="btn-confirm" id="promptConfirmBtn">CONFIRM</button>
+      <button class="btn-cancel" id="promptCancelBtn">বাতিল</button>
+      <button class="btn-confirm" id="promptConfirmBtn">নিশ্চিত করুন</button>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast">Copied</div>
+<div class="toast" id="toast">কপি হয়েছে</div>
 
 <script>
 (() => {
-  // তোমার Google Apps Script Web App URL নিচে বসাও
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxzNC7O7PSQ2s_Z7dxI30D_rGgryZJ4zdAs7Kv2_vIKOKoJKUNTjWg_gGtb8A3mnlIi6Q/exec';
   const SECRET_CODE = '1122';
 
+  // LocalStorage Keys (Nahid Clip X dedicated cache)
+  const STORAGE_KEYS = {
+    PAGES: 'nahid_clip_x_pages_v1',
+    CARDS: 'nahid_clip_x_cards_v1',
+    ACTIVE_PAGE: 'nahid_clip_x_active_page_v1',
+    QUEUE: 'nahid_clip_x_sync_queue_v1',
+    THEME: 'nahid_clip_x_theme_v1'
+  };
+
   let pages = [];
   let cards = [];
+  let syncQueue = [];
   let activePageId = null;
   let editingCardId = null;
-  let isSyncing = false;
+  let searchQuery = '';
+  let isProcessingQueue = false;
+  let previewCurrentText = '';
 
+  // DOM Elements
   const tabsContainer = document.getElementById('tabsContainer');
   const activePageTitle = document.getElementById('activePageTitle');
   const cardCount = document.getElementById('cardCount');
   const cardsGrid = document.getElementById('cardsGrid');
+  const searchInput = document.getElementById('searchInput');
+  const clearSearchBtn = document.getElementById('clearSearchBtn');
 
+  const syncBadge = document.getElementById('syncBadge');
+  const syncStatusText = document.getElementById('syncStatusText');
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
   const refreshBtn = document.getElementById('refreshBtn');
   const addPageBtn = document.getElementById('addPageBtn');
   const prevPageBtn = document.getElementById('prevPageBtn');
@@ -629,7 +947,6 @@ button:disabled{
   const topAddCardBtn = document.getElementById('topAddCardBtn');
   const fabAddCardBtn = document.getElementById('fabAddCardBtn');
 
-  // Card Editor Modal Elements
   const cardEditorModal = document.getElementById('cardEditorModal');
   const editorModalTitle = document.getElementById('editorModalTitle');
   const cardNameInput = document.getElementById('cardNameInput');
@@ -637,30 +954,193 @@ button:disabled{
   const cancelCardModalBtn = document.getElementById('cancelCardModalBtn');
   const saveCardModalBtn = document.getElementById('saveCardModalBtn');
 
+  const previewModal = document.getElementById('previewModal');
+  const previewTitle = document.getElementById('previewTitle');
+  const previewBody = document.getElementById('previewBody');
+  const closePreviewBtn = document.getElementById('closePreviewBtn');
+  const previewCopyBtn = document.getElementById('previewCopyBtn');
+
+  /* THEME MANAGEMENT */
+  function initTheme(){
+    const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
+    applyTheme(savedTheme);
+  }
+
+  function applyTheme(theme){
+    if(theme === 'dark'){
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeToggleBtn.textContent = '☀️';
+      themeToggleBtn.title = 'লাইট মোড চালু করুন';
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      themeToggleBtn.textContent = '🌙';
+      themeToggleBtn.title = 'ডার্ক মোড চালু করুন';
+    }
+    localStorage.setItem(STORAGE_KEYS.THEME, theme);
+  }
+
+  themeToggleBtn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    applyTheme(isDark ? 'light' : 'dark');
+  });
+
   /* TOAST */
   function showToast(text){
     const toast = document.getElementById('toast');
     toast.textContent = text;
     toast.classList.add('show');
-    setTimeout(() => {
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
       toast.classList.remove('show');
-    }, 1600);
+    }, 1700);
   }
 
-  function setBusy(state){
-    isSyncing = state;
-    refreshBtn.disabled = state;
-    addPageBtn.disabled = state;
-    topAddCardBtn.disabled = state;
-    fabAddCardBtn.disabled = state;
-    saveCardModalBtn.disabled = state;
+  /* SYNC BADGE UI */
+  function updateSyncStatus(state = 'synced'){
+    syncBadge.className = 'sync-badge';
+    if(!navigator.onLine){
+      syncBadge.classList.add('offline');
+      syncStatusText.textContent = syncQueue.length > 0
+        ? `Offline (${syncQueue.length} বাকি)`
+        : 'Offline';
+      return;
+    }
+
+    if(state === 'syncing' || isProcessingQueue){
+      syncBadge.classList.add('syncing');
+      syncStatusText.textContent = 'Syncing...';
+    } else if(syncQueue.length > 0){
+      syncBadge.classList.add('pending');
+      syncStatusText.textContent = `Pending (${syncQueue.length})`;
+    } else {
+      syncStatusText.textContent = 'Synced';
+    }
+  }
+
+  /* LOCAL STORAGE CACHE */
+  function loadFromCache(){
+    try{
+      pages = JSON.parse(localStorage.getItem(STORAGE_KEYS.PAGES)) || [];
+      cards = JSON.parse(localStorage.getItem(STORAGE_KEYS.CARDS)) || [];
+      syncQueue = JSON.parse(localStorage.getItem(STORAGE_KEYS.QUEUE)) || [];
+      activePageId = localStorage.getItem(STORAGE_KEYS.ACTIVE_PAGE) || null;
+    }catch(e){
+      pages = [];
+      cards = [];
+      syncQueue = [];
+    }
+  }
+
+  function saveToCache(){
+    localStorage.setItem(STORAGE_KEYS.PAGES, JSON.stringify(pages));
+    localStorage.setItem(STORAGE_KEYS.CARDS, JSON.stringify(cards));
+    localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(syncQueue));
+    if(activePageId){
+      localStorage.setItem(STORAGE_KEYS.ACTIVE_PAGE, activePageId);
+    }
+    updateSyncStatus();
   }
 
   function generateId(){
     return Date.now() + Math.random().toString(36).slice(2, 7);
   }
 
-  /* PROMPT MODAL HELPER (FOR SECRET CODE & PAGE RENAME) */
+  /* OFFLINE QUEUE + AUTO SYNC ENGINE */
+  function enqueueAction(payload){
+    syncQueue.push(payload);
+    saveToCache();
+    processSyncQueue();
+  }
+
+  async function processSyncQueue(){
+    if(isProcessingQueue || syncQueue.length === 0 || !navigator.onLine){
+      updateSyncStatus();
+      return;
+    }
+
+    isProcessingQueue = true;
+    updateSyncStatus('syncing');
+
+    while(syncQueue.length > 0 && navigator.onLine){
+      const currentJob = syncQueue[0];
+      try{
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(currentJob)
+        });
+        const result = await res.json();
+        if(result.status === 'success'){
+          syncQueue.shift();
+          saveToCache();
+        } else {
+          break;
+        }
+      }catch(err){
+        console.warn('Auto-sync paused, will retry when online:', err);
+        break;
+      }
+    }
+
+    isProcessingQueue = false;
+    updateSyncStatus();
+  }
+
+  /* FETCH LATEST FROM GOOGLE SHEET */
+  async function syncFromServer(isManual = false){
+    if(!navigator.onLine){
+      if(isManual) showToast('অফলাইন: লোকাল ক্যাশ থেকে চলছে');
+      updateSyncStatus();
+      return;
+    }
+
+    if(syncQueue.length > 0){
+      await processSyncQueue();
+      if(syncQueue.length > 0) return;
+    }
+
+    updateSyncStatus('syncing');
+    try{
+      const res = await fetch(SCRIPT_URL);
+      const data = await res.json();
+      if(data.status === 'success'){
+        pages = data.pages || [];
+        cards = data.cards || [];
+
+        if(pages.length === 0){
+          const defaultPage = { id: generateId(), name: 'স্নিপেট শিট ১' };
+          pages.push(defaultPage);
+          enqueueAction({ action: 'create_page', ...defaultPage });
+        }
+
+        if(!activePageId || !pages.some(p => p.id === activePageId)){
+          activePageId = pages[0].id;
+        }
+
+        saveToCache();
+        renderPages();
+        renderCards();
+        if(isManual) showToast('✓ Google Sheet সিংক সম্পন্ন');
+      }
+    }catch(err){
+      console.error(err);
+      if(isManual) showToast('সিংক ব্যর্থ হয়েছে, ক্যাশ ডাটা দেখানো হচ্ছে');
+    }finally{
+      updateSyncStatus();
+    }
+  }
+
+  window.addEventListener('online', () => {
+    showToast('🌐 ইন্টারনেট সংযুক্ত হয়েছে, অটো-সিংক চলছে...');
+    processSyncQueue().then(() => syncFromServer(false));
+  });
+
+  window.addEventListener('offline', () => {
+    showToast('📴 অফলাইন মোড: পরিবর্তন লোকাল ক্যাশে জমা থাকবে');
+    updateSyncStatus();
+  });
+
+  /* PROMPT MODAL HELPER */
   function openPromptModal({ title, desc, placeholder = '', defaultValue = '', isSecret = false }){
     return new Promise((resolve) => {
       const modal = document.getElementById('promptModal');
@@ -678,7 +1158,7 @@ button:disabled{
       pInput.inputMode = isSecret ? 'numeric' : 'text';
       pInput.className = isSecret ? 'secret-input' : '';
       confirmBtn.className = isSecret ? 'btn-danger' : 'btn-confirm';
-      confirmBtn.textContent = isSecret ? 'DELETE' : 'SAVE';
+      confirmBtn.textContent = isSecret ? 'ডিলিট করুন' : 'সেভ করুন';
 
       modal.classList.add('show');
       setTimeout(() => pInput.focus(), 60);
@@ -690,17 +1170,8 @@ button:disabled{
         pInput.removeEventListener('keydown', onKey);
       };
 
-      const onCancel = () => {
-        cleanup();
-        resolve(null);
-      };
-
-      const onConfirm = () => {
-        const val = pInput.value.trim();
-        cleanup();
-        resolve(val);
-      };
-
+      const onCancel = () => { cleanup(); resolve(null); };
+      const onConfirm = () => { const val = pInput.value.trim(); cleanup(); resolve(val); };
       const onKey = (e) => {
         if(e.key === 'Enter') onConfirm();
         if(e.key === 'Escape') onCancel();
@@ -714,8 +1185,8 @@ button:disabled{
 
   async function verifySecretCode(itemLabel){
     const inputCode = await openPromptModal({
-      title: '🔒 Secret Code Required',
-      desc: `"${itemLabel}" ডিলিট করতে সিক্রেট কোড দিন:`,
+      title: '🔒 সিক্রেট কোড দিন',
+      desc: `"${itemLabel}" ডিলিট করতে সিক্রেট কোড লিখুন:`,
       placeholder: '••••',
       isSecret: true
     });
@@ -728,21 +1199,20 @@ button:disabled{
     return true;
   }
 
-  /* CARD EDITOR MODAL CONTROLS */
+  /* CARD EDITOR MODAL */
   function openCardEditor(card = null){
-    if(isSyncing) return;
     if(card){
       editingCardId = card.id;
-      editorModalTitle.textContent = '✏️ কার্ড এডিট করুন';
+      editorModalTitle.textContent = 'কার্ড এডিট করুন';
       cardNameInput.value = card.name;
       cardTextInput.value = card.text;
-      saveCardModalBtn.textContent = 'UPDATE CARD';
+      saveCardModalBtn.textContent = 'আপডেট করুন';
     } else {
       editingCardId = null;
-      editorModalTitle.textContent = '➕ নতুন কার্ড তৈরি করুন';
+      editorModalTitle.textContent = 'নতুন কার্ড তৈরি করুন';
       cardNameInput.value = '';
       cardTextInput.value = '';
-      saveCardModalBtn.textContent = 'SAVE CARD';
+      saveCardModalBtn.textContent = 'সেভ করুন';
     }
     cardEditorModal.classList.add('show');
     setTimeout(() => cardNameInput.focus(), 60);
@@ -757,64 +1227,29 @@ button:disabled{
   fabAddCardBtn.addEventListener('click', () => openCardEditor());
   cancelCardModalBtn.addEventListener('click', closeCardEditor);
 
-  /* GOOGLE SHEET API */
-  async function loadData(){
-    setBusy(true);
-    cardsGrid.innerHTML = `
-      <div style="color:#38bdf8; font-size:1rem; font-weight:700; padding:1rem; grid-column:1/-1;">
-        Loading from Google Sheet...
-      </div>
-    `;
-
-    try{
-      const res = await fetch(SCRIPT_URL);
-      const data = await res.json();
-      if(data.status === 'success'){
-        pages = data.pages || [];
-        cards = data.cards || [];
-
-        if(pages.length === 0){
-          const defaultPage = { id: generateId(), name: 'স্নিপেট শিট ১' };
-          pages.push(defaultPage);
-          await syncWithSheet({ action: 'create_page', ...defaultPage });
-        }
-
-        if(!activePageId || !pages.some(p => p.id === activePageId)){
-          activePageId = pages[0].id;
-        }
-      } else {
-        showToast('Failed to load');
-      }
-    }catch(err){
-      console.error(err);
-      showToast('Connection error');
-    }finally{
-      setBusy(false);
-      renderPages();
-      renderCards();
-    }
+  /* FULL PREVIEW MODAL */
+  function openPreviewModal(card){
+    previewTitle.textContent = card.name;
+    previewBody.textContent = card.text;
+    previewCurrentText = card.text;
+    previewModal.classList.add('show');
   }
 
-  async function syncWithSheet(payload){
-    setBusy(true);
-    try{
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      const result = await res.json();
-      return result.status === 'success';
-    }catch(err){
-      console.error(err);
-      showToast('Sync failed');
-      return false;
-    }finally{
-      setBusy(false);
-    }
-  }
+  closePreviewBtn.addEventListener('click', () => {
+    previewModal.classList.remove('show');
+  });
 
-  /* RENDER PAGES / TABS */
+  previewCopyBtn.addEventListener('click', async () => {
+    try{
+      await navigator.clipboard.writeText(previewCurrentText);
+      showToast('✓ সম্পূর্ণ লেখা কপি হয়েছে');
+      previewModal.classList.remove('show');
+    }catch{
+      showToast('কপি করা যায়নি');
+    }
+  });
+
+  /* RENDER PAGES */
   function renderPages(){
     tabsContainer.innerHTML = '';
 
@@ -830,12 +1265,12 @@ button:disabled{
 
       const renameBtn = document.createElement('button');
       renameBtn.className = 'tab-icon-btn';
-      renameBtn.title = 'Rename Page';
+      renameBtn.title = 'নাম পরিবর্তন';
       renameBtn.textContent = '✎';
 
       const delPageBtn = document.createElement('button');
       delPageBtn.className = 'tab-icon-btn del';
-      delPageBtn.title = 'Delete Page';
+      delPageBtn.title = 'পাতা ডিলিট';
       delPageBtn.textContent = '×';
 
       actionsDiv.appendChild(renameBtn);
@@ -876,66 +1311,49 @@ button:disabled{
 
   function switchPage(pageId){
     activePageId = pageId;
+    searchQuery = '';
+    searchInput.value = '';
+    clearSearchBtn.classList.remove('visible');
+    saveToCache();
     renderPages();
     renderCards();
   }
 
   /* PAGE ACTIONS */
   addPageBtn.addEventListener('click', async () => {
-    if(isSyncing) return;
-
     const defaultName = `স্নিপেট শিট ${pages.length + 1}`;
     const newName = await openPromptModal({
-      title: '📄 নতুন পাতা তৈরি করুন',
+      title: 'নতুন পাতা তৈরি করুন',
       desc: 'নতুন পাতার নাম লিখুন:',
       defaultValue: defaultName
     });
 
     if(!newName) return;
 
-    showToast('Creating page...');
     const newPage = { id: generateId(), name: newName };
-
-    const ok = await syncWithSheet({
-      action: 'create_page',
-      ...newPage
-    });
-
-    if(ok){
-      pages.push(newPage);
-      switchPage(newPage.id);
-      showToast('Page created');
-    }
+    pages.push(newPage);
+    switchPage(newPage.id);
+    enqueueAction({ action: 'create_page', ...newPage });
+    showToast('✓ নতুন পাতা তৈরি হয়েছে');
   });
 
   async function handleRenamePage(page){
-    if(isSyncing) return;
-
     const updatedName = await openPromptModal({
-      title: '✏️ পাতার নাম পরিবর্তন',
+      title: 'পাতার নাম পরিবর্তন',
       desc: 'নতুন নাম লিখুন:',
       defaultValue: page.name
     });
 
     if(!updatedName || updatedName === page.name) return;
 
-    showToast('Renaming...');
-    const ok = await syncWithSheet({
-      action: 'rename_page',
-      id: page.id,
-      name: updatedName
-    });
-
-    if(ok){
-      page.name = updatedName;
-      renderPages();
-      showToast('Renamed');
-    }
+    page.name = updatedName;
+    saveToCache();
+    renderPages();
+    enqueueAction({ action: 'rename_page', id: page.id, name: updatedName });
+    showToast('✓ নাম পরিবর্তন হয়েছে');
   }
 
   async function handleDeletePage(page){
-    if(isSyncing) return;
-
     if(pages.length <= 1){
       showToast('সর্বনিম্ন ১টি পাতা থাকতে হবে');
       return;
@@ -944,23 +1362,18 @@ button:disabled{
     const verified = await verifySecretCode(page.name);
     if(!verified) return;
 
-    showToast('Deleting page...');
-    const ok = await syncWithSheet({
-      action: 'delete_page',
-      id: page.id
-    });
+    pages = pages.filter(p => p.id !== page.id);
+    cards = cards.filter(c => c.pageId !== page.id);
 
-    if(ok){
-      pages = pages.filter(p => p.id !== page.id);
-      cards = cards.filter(c => c.pageId !== page.id);
-
-      if(activePageId === page.id){
-        switchPage(pages[0].id);
-      } else {
-        renderPages();
-      }
-      showToast('Page deleted');
+    if(activePageId === page.id){
+      switchPage(pages[0].id);
+    } else {
+      saveToCache();
+      renderPages();
     }
+
+    enqueueAction({ action: 'delete_page', id: page.id });
+    showToast('✓ পাতা ডিলিট হয়েছে');
   }
 
   prevPageBtn.addEventListener('click', () => {
@@ -977,22 +1390,55 @@ button:disabled{
     switchPage(pages[nextIdx].id);
   });
 
+  /* SEARCH SYSTEM */
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value.trim().toLowerCase();
+    clearSearchBtn.classList.toggle('visible', searchQuery.length > 0);
+    renderCards();
+  });
+
+  clearSearchBtn.addEventListener('click', () => {
+    searchQuery = '';
+    searchInput.value = '';
+    clearSearchBtn.classList.remove('visible');
+    renderCards();
+    searchInput.focus();
+  });
+
   /* RENDER CARDS */
   function renderCards(){
     cardsGrid.innerHTML = '';
     const pageCards = cards.filter(c => c.pageId === activePageId);
-    cardCount.textContent = `${pageCards.length} ${pageCards.length === 1 ? 'Card' : 'Cards'}`;
+    const filteredCards = searchQuery
+      ? pageCards.filter(c =>
+          c.name.toLowerCase().includes(searchQuery) ||
+          c.text.toLowerCase().includes(searchQuery)
+        )
+      : pageCards;
+
+    cardCount.textContent = searchQuery
+      ? `${filteredCards.length} / ${pageCards.length}টি কার্ড`
+      : `${pageCards.length}টি কার্ড`;
 
     if(pageCards.length === 0){
       cardsGrid.innerHTML = `
-        <div style="color:#64748b; font-size:1rem; font-weight:700; padding:1.5rem 0.5rem; grid-column:1/-1;">
-          এই পাতায় কোনো কার্ড নেই। নিচের "+ NEW CARD" বাটনে ক্লিক করে নতুন কার্ড যোগ করুন।
+        <div class="empty-state">
+          এই পাতায় এখনো কোনো কার্ড নেই। নিচের <strong>"+ নতুন কার্ড"</strong> বাটনে ক্লিক করে কার্ড যোগ করুন।
         </div>
       `;
       return;
     }
 
-    pageCards.forEach(card => {
+    if(filteredCards.length === 0){
+      cardsGrid.innerHTML = `
+        <div class="empty-state">
+          "${searchInput.value}" নামে কোনো কার্ড খুঁজে পাওয়া যায়নি।
+        </div>
+      `;
+      return;
+    }
+
+    filteredCards.forEach(card => {
       const div = document.createElement('div');
       div.className = 'card';
 
@@ -1002,20 +1448,27 @@ button:disabled{
       const titleDiv = document.createElement('div');
       titleDiv.className = 'card-title';
       titleDiv.textContent = card.name;
+      titleDiv.title = 'সম্পূর্ণ দেখতে ক্লিক করুন';
 
       const toolsDiv = document.createElement('div');
       toolsDiv.className = 'card-tools';
 
+      const viewBtn = document.createElement('button');
+      viewBtn.className = 'card-tool-btn';
+      viewBtn.title = 'সম্পূর্ণ দেখুন';
+      viewBtn.textContent = '👁';
+
       const editCardBtn = document.createElement('button');
       editCardBtn.className = 'card-tool-btn';
-      editCardBtn.title = 'Edit Card';
+      editCardBtn.title = 'এডিট';
       editCardBtn.textContent = '✎';
 
       const delCardBtn = document.createElement('button');
       delCardBtn.className = 'card-tool-btn del';
-      delCardBtn.title = 'Delete Card';
+      delCardBtn.title = 'ডিলিট';
       delCardBtn.textContent = '🗑';
 
+      toolsDiv.appendChild(viewBtn);
       toolsDiv.appendChild(editCardBtn);
       toolsDiv.appendChild(delCardBtn);
 
@@ -1025,50 +1478,50 @@ button:disabled{
       const previewDiv = document.createElement('div');
       previewDiv.className = 'card-preview';
       previewDiv.textContent = card.text;
+      previewDiv.title = 'সম্পূর্ণ দেখতে ক্লিক করুন';
 
       const copyBtn = document.createElement('button');
       copyBtn.className = 'copy-btn';
-      copyBtn.textContent = 'COPY';
+      copyBtn.textContent = 'কপি করুন';
 
       div.appendChild(headerDiv);
       div.appendChild(previewDiv);
       div.appendChild(copyBtn);
 
-      // Direct Edit
+      titleDiv.addEventListener('click', () => openPreviewModal(card));
+      previewDiv.addEventListener('click', () => openPreviewModal(card));
+      viewBtn.addEventListener('click', () => openPreviewModal(card));
+
       editCardBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         openCardEditor(card);
       });
 
-      // Direct Delete with 1122 Secret Code
       delCardBtn.addEventListener('click', async (e) => {
         e.stopPropagation();
-        if(isSyncing) return;
-
         const verified = await verifySecretCode(card.name);
         if(!verified) return;
 
-        showToast('Deleting...');
-        const ok = await syncWithSheet({
-          action: 'delete_card',
-          id: card.id
-        });
-
-        if(ok){
-          cards = cards.filter(c => c.id !== card.id);
-          renderCards();
-          showToast('Deleted');
-        }
+        cards = cards.filter(c => c.id !== card.id);
+        saveToCache();
+        renderCards();
+        enqueueAction({ action: 'delete_card', id: card.id });
+        showToast('✓ কার্ড ডিলিট হয়েছে');
       });
 
-      // Copy Text
       copyBtn.addEventListener('click', async (e) => {
         e.stopPropagation();
         try{
           await navigator.clipboard.writeText(card.text);
-          showToast('✓ Copied');
+          copyBtn.classList.add('copied');
+          copyBtn.textContent = '✓ কপি হয়েছে';
+          showToast('✓ ক্লিপবোর্ডে কপি হয়েছে');
+          setTimeout(() => {
+            copyBtn.classList.remove('copied');
+            copyBtn.textContent = 'কপি করুন';
+          }, 1200);
         }catch{
-          showToast('Copy failed');
+          showToast('কপি করা যায়নি');
         }
       });
 
@@ -1076,41 +1529,31 @@ button:disabled{
     });
   }
 
-  /* SAVE OR UPDATE CARD FROM MODAL */
-  saveCardModalBtn.addEventListener('click', async () => {
-    if(isSyncing) return;
-
+  /* SAVE OR UPDATE CARD (INSTANT CACHE + AUTO SYNC) */
+  saveCardModalBtn.addEventListener('click', () => {
     const name = cardNameInput.value.trim();
     const text = cardTextInput.value.trim();
 
     if(!name || !text){
-      showToast('সবগুলো ঘর পূরণ করুন');
+      showToast('শিরোনাম এবং লেখা দুটিই পূরণ করুন');
       return;
     }
 
     if(editingCardId){
       const targetId = editingCardId;
       closeCardEditor();
-      showToast('Updating...');
 
-      const ok = await syncWithSheet({
-        action: 'update_card',
-        id: targetId,
-        name,
-        text
-      });
-
-      if(ok){
-        const index = cards.findIndex(c => c.id === targetId);
-        if(index !== -1){
-          cards[index] = { ...cards[index], name, text };
-        }
-        renderCards();
-        showToast('Updated');
+      const index = cards.findIndex(c => c.id === targetId);
+      if(index !== -1){
+        cards[index] = { ...cards[index], name, text };
       }
+
+      saveToCache();
+      renderCards();
+      enqueueAction({ action: 'update_card', id: targetId, name, text });
+      showToast('✓ কার্ড আপডেট হয়েছে');
     } else {
       closeCardEditor();
-      showToast('Saving...');
 
       const newCard = {
         id: generateId(),
@@ -1119,26 +1562,38 @@ button:disabled{
         text
       };
 
-      const ok = await syncWithSheet({
-        action: 'create_card',
-        ...newCard
-      });
-
-      if(ok){
-        cards.push(newCard);
-        renderCards();
-        showToast('Saved');
-      }
+      cards.push(newCard);
+      saveToCache();
+      renderCards();
+      enqueueAction({ action: 'create_card', ...newCard });
+      showToast('✓ নতুন কার্ড সেভ হয়েছে');
     }
   });
 
   /* MANUAL SYNC */
   refreshBtn.addEventListener('click', () => {
-    if(!isSyncing) loadData();
+    syncFromServer(true);
   });
 
-  /* INIT */
-  loadData();
+  /* INITIALIZATION */
+  initTheme();
+  loadFromCache();
+
+  if(pages.length === 0){
+    const defaultPage = { id: generateId(), name: 'স্নিপেট শিট ১' };
+    pages.push(defaultPage);
+    activePageId = defaultPage.id;
+    saveToCache();
+  } else if(!activePageId || !pages.some(p => p.id === activePageId)){
+    activePageId = pages[0].id;
+  }
+
+  renderPages();
+  renderCards();
+  updateSyncStatus();
+
+  // ব্যাকগ্রাউন্ডে কিউ প্রসেস এবং Google Sheet থেকে সিংক
+  processSyncQueue().then(() => syncFromServer(false));
 })();
 </script>
 
